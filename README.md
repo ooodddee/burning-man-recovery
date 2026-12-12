@@ -2,6 +2,17 @@
 
 How closely does visible surface change track the October 11 BLM debris inspection? The archived DINOv2 CLS correlation was 0.056 among 33 selectively georeferenced sites. A single recovered or disturbed state cannot be established from these measurements. Only 18 of the sites entered the final 120-site inspection.
 
+## Round 2 • Measurement validity
+
+Matching a nominal 0.1-acre inspection circle changed RGB ρ from .356 to .432. The paired interval for the difference includes zero. Exact coordinates are missing for 102 official passes. Treat these results as exploratory.
+
+* [Follow-up findings and study readiness](reports/FOLLOWUP.md)
+* [Footprint geometry, dates and comparisons](reports/FOOTPRINT_ANALYSIS.md)
+* [Sampling inventory](reports/inspection_inventory.csv) and [five-category visualization](reports/roles.png)
+* [Offline reproduction without model downloads](reports/RUN.md)
+
+## Research materials
+
 * [Research report and experiment status](reports/REPORT.md)
 * [Technical audit and corrected schema](reports/AUDIT.md)
 * [Reproduction guide](reports/RUN.md)

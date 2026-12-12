@@ -1,7 +1,6 @@
 """DINOv2 feature extraction: CLS-token RTS and patch-token spatial maps."""
 
 import numpy as np
-import torch
 from PIL import Image
 
 STRETCH_MIN = 2000
@@ -21,6 +20,7 @@ def extract_feature(patch, model, processor, device):
         return None
     img = patch_to_pil(patch).resize((224, 224), Image.BILINEAR)
     inputs = processor(images=img, return_tensors="pt").to(device)
+    import torch
     with torch.no_grad():
         outputs = model(**inputs)
     return outputs.last_hidden_state[:, 0, :].squeeze().cpu().numpy()
@@ -30,6 +30,7 @@ def extract_patch_tokens(patch, model, processor, device):
     """Full patch-token grid (excludes CLS token), shape (N, D)."""
     img = patch_to_pil(patch).resize((224, 224), Image.BILINEAR)
     inputs = processor(images=img, return_tensors="pt").to(device)
+    import torch
     with torch.no_grad():
         outputs = model(**inputs)
     return outputs.last_hidden_state[0, 1:, :].cpu().numpy()

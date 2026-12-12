@@ -31,3 +31,25 @@ Nine ordinary City Grid exceedances, two exceeding backups and seven passing bac
 * Earth Search assets have boa_offset_applied=true despite a −0.1 metadata offset. Applying it again failed exact matching. Using the delivered DN reproduced every cached pixel. Identical origins establish common sampling coordinates only. Subpixel geolocation, changing shadows and atmospheric residuals remain possible.
 * Legacy PIL stretches RGB 2000–5500 to uint8, upsamples bilinearly to 224 then the processor resizes to 256 and center crops 224. NIR is discarded. A ViT-B/14 yields 16×16 contextual tokens from roughly 8×8 independent source cells or fewer. Neither the grid nor interpolation resolves debris. Layer outputs can respond to contrast, albedo, tracks and crop boundaries. The original heatmap helper was never an executed validation.
 * Subtracting a common control mean leaves ranks unchanged. It does not identify seasonality or a counterfactual. Controls should inform drift diagnostics, with pre-event matching and repeated non-event years before causal interpretation. Treat site bootstrap intervals as descriptive under hypothetical independent sampling. Spatial correlation, repeated scales, many model comparisons, ties and selection limit inference.
+
+## Round 2 source reconciliation
+
+The report describes 120 randomly generated points plotted in ArcGIS plus six targeted POIs in four inspection areas. The early area counts (43 City Grid, 50 Open Playa, 21 Other, 12 Walk-in Camping) total 126. They cannot be read as allocations of the 120 random draws alone. Page 8 gives 42 final City Grid sites with 11 exceedances. Its heading groups the other areas, while the prose calls all 78 remaining sites Open Playa. The detailed Appendix B labels distinguish them. No complete sampling algorithm or probabilities are supplied.
+
+Page 7 allowed up to ten random backups. The nine documented substitutions in Appendix A are listed below. The report does not give a separate reason for each original’s removal. All nine originals exceeded one ft²/acre. Inferring a decision rule from their outcomes would go beyond the record.
+
+| Removed original | Counted backup | Backup outcome |
+|---|---|---|
+| CG_60 | BU_CG_12 | Exceeded |
+| CG_70 | BU_CG_15 | Passed |
+| CG_80 | BU_CG_16 | Passed |
+| CG_82 | BU_CG_17 | Passed |
+| CG_91 | BU_CG_20 | Exceeded |
+| OP_16 | BU_OP_3 | Passed |
+| OP_35 | BU_OP_5 | Passed |
+| OP_39 | BU_OP_9 | Passed |
+| Other_112 | BU_WIC_34 | Passed |
+
+Appendix A explicitly says BU_CG_19 (2.01 ft²/acre) was unused because it exceeded the standard. It is outside the inventory of 135 inspection and replaced records. Appendix B pages 14–16 supply rounded values for all 120 final sites and six POIs. After normalizing spaces and hyphens to underscores, all 24 georeferenced Appendix B entries agree within .005 ft²/acre with the existing CSV. The original higher precision is preserved. Blank coordinate and historical-measurement fields in the [inventory](inspection_inventory.csv) reflect unavailable data. A map symbol is not a surveyed coordinate.
+
+The baseline code in diagnostics.py and spatial.py merged exceeding backups with original exceedances. The old legend represented those four groups without exposing source counts. The revised visualization uses the same five source categories in all panels. The middle panel alone merges the two exceedance groups for calculating group means. The historical family.csv retains its four-group definition. No earlier CSV was edited.

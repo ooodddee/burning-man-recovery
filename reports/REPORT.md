@@ -1,5 +1,29 @@
 # Satellite change and inspection debris at Black Rock City
 
+## Round 2 • Inspection support and sampling limits
+
+BLM describes a circular rope sweep. We reconstructed nominal 0.1-acre circles at the published centers and integrated fractional Sentinel-2 cell areas. No surveyed polygons were available. The [footprint analysis](FOOTPRINT_ANALYSIS.md) reports all bands, intervals, p-values, the literal rope sensitivity and the archived model comparisons. The main-date RGB estimate increased from .356 at 35 m to .432 on the plot, with paired difference .076 [−.050,.228]. The alternate plot estimate was .406. This is suggestive descriptive evidence, with no demonstrated advantage from support matching.
+
+![Footprint and context comparisons](footprint_comparison.png)
+
+### Who enters each comparison?
+
+| Selected group | Sites | RGB ρ at 35 m | RGB ρ on plot |
+|---|---:|---:|---:|
+| All georeferenced | 33 | .356 | .432 |
+| Final inspection overlap | 18 | .481 | .502 |
+| Official exceedances | 11 | .055 | −.037 |
+| Passing replacements | 7 | .429 | .679 |
+| Removed originals | 9 | −.350 | .050 |
+| Targeted POIs | 6 | −.600 | −.543 |
+
+Rows overlap. Subgroup estimates are descriptive and unstable. [Source counts](sample_composition.csv) split the 11 into nine original exceedances and two exceeding replacements. We withhold a correlation for the two-site group. The [inspection inventory](inspection_inventory.csv) includes the 102 official passes without precise coordinates. Neither the 33 nor the 18 can estimate a population association. Location availability depends on outcome, replacement status and targeted selection. The seven located passes are all replacements. The fractions 11/11 and 7/109 are realized coverage, not known inclusion probabilities. Arbitrary inverse weights would assume the missing ordinary passes behave like the located backups without supporting data.
+
+The [centering sensitivity](role_centering_sensitivity.csv) ranks all sites first, subtracts each group's mean rank for each variable, then computes Pearson correlation of the residuals. Combining official exceedances gives groups of 11, 7, 9 and 6. Separating original and backup exceedances gives 9, 2, 7, 9 and 6. The centered correlations are −.002 and .048 respectively at 35 m, and .083 and .132 on the disk. Outcome-related grouping restricts within-group variation. These numbers neither prove that an association disappears nor show that role causes it.
+
+See [the follow-up decision memo](FOLLOWUP.md) for data requirements. The sections below describe the first audit and its original 38-comparison family.
+
+
 ## Question and design
 
 Do sites with greater visual change between August and October 2023 also have higher debris density on October 11? This is a site-level observational comparison. The ground endpoint is a single measurement. Neither it nor the image contrast estimates a recovery rate. There are no pre-event debris measurements, untreated matched observations or direct measures of ecological function.

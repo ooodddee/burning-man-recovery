@@ -1,5 +1,33 @@
 # Reproduction guide
 
+## Round 2 offline validation
+
+From the repository root use Python 3.12 in a fresh environment. After installing the six direct dependencies, all analysis and tests below run offline. No model weights, Torch, Google services or GPU are needed.
+
+```bash
+python -m pip install -r requirements-validation.txt
+python -m unittest discover -s tests -v
+python -m src.followup results/round2
+```
+
+The last command recreates the two figures and five analysis CSVs in a separate directory. Omitting the directory regenerates them in reports/. The tests compare numerical output to committed tables, verify the archived grid scores against the bundled pixels and inspect figure data and counts. The historical 35 m and model inputs are read from reports/scores.csv and reports/native_grid.csv. Bootstrap seed is 0. Small floating-point or font-rendering differences across platforms are possible.
+
+The separate inspection inventory is a source transcription. To verify it with Poppler's pdftotext installed, after the previous commands run
+
+```bash
+python -c "from src.sampling import inventory; inventory().to_csv('results/round2/inspection_inventory.csv')"
+diff reports/inspection_inventory.csv results/round2/inspection_inventory.csv
+```
+
+data/pei_native.npz contains the site IDs, EPSG:32611 centers and four date-keyed arrays shaped 33 × 7 × 7 × 5 in B2, B3, B4, B8, SCL order. These are modified Copernicus Sentinel-2 data (2023) extracted from the earlier public Earth Search windows. To rebuild from an existing native cache containing the 40 src.grid .npy pieces use
+
+```bash
+python -c "from src.footprint import pack; pack('results/replay','results/round2/pei_native.npz')"
+```
+
+The following instructions apply only to the previous broader model replay.
+
+
 Use Python 3.12 from the repository root. The original notebooks are archival. Start with 08 and 09 for offline review of saved outputs. Their code cells also run as ordinary Python. Install Jupyter separately if needed. For Colab, open the notebook on the research branch, clone that branch in a setup cell, change into the checkout with %cd, and install the pinned packages with %pip. Restart after replacing core libraries and return to the checkout. A local CPU works. GPU is optional.
 
 ## Environment and tests
