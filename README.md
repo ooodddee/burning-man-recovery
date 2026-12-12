@@ -1,42 +1,16 @@
-# Recovery is Measurement-Dependent: Satellite Vision vs. Ground-Truth Debris Inspection at Black Rock City (2023)
+# Burning Man 2023 • Satellite change and ground debris
 
-This repository contains the data and code for a case study examining whether satellite-based visual change detection and official ground-truth debris inspection measure the same thing when assessing environmental "recovery" after a large temporary event (Burning Man 2023, Black Rock City, NV).
+How closely does visible surface change track the October 11 BLM debris inspection? The archived DINOv2 CLS correlation was 0.056 among 33 selectively georeferenced sites. A single recovered or disturbed state cannot be established from these measurements. Only 18 of the sites entered the final 120-site inspection.
 
-## Summary
+* [Research report and experiment status](reports/REPORT.md)
+* [Technical audit and corrected schema](reports/AUDIT.md)
+* [Reproduction guide](reports/RUN.md)
+* [Offline sample audit](notebooks/08_sample_and_scale.ipynb) and [paired analysis](notebooks/09_paired_replay.ipynb)
 
-Using Sentinel-2 imagery and a DINOv2-based visual change score (Residual Trace Score, RTS), we compare satellite-detected visual change against BLM's 2023 Post-Event Inspection (PEI) debris density measurements at 33 georeferenced monitoring points. We find no significant correlation between the two (Spearman rho = 0.056, p = 0.758), a result that is robust across spatial scales (10-50m), holds at the whole-city spatial scale (permutation test, all p > 0.6), and is not explained by three tested mechanistic hypotheses (activity intensity, baseline texture heterogeneity, absolute debris quantity). We argue this reflects a genuine construct mismatch between two different operationalizations of "recovery," rather than a simple measurement error or resolution artifact.
+![Selected monitoring sites and paired estimates](reports/comparison.png)
 
-## Repository structure
+The original data, source helpers and six notebooks remain intact. Use 08 and 09 for current results. The initial [README at 3383c77](https://github.com/ooodddee/burning-man-recovery/blob/3383c77/README.md) made stronger claims about recovery and spatial robustness than the available evidence supports.
 
-```
-data/         Raw and processed data (BLM PEI points, control points)
-notebooks/    Analysis notebooks, numbered in pipeline order
-src/          Reusable Python modules imported by the notebooks
-figures/      Final figures used in the paper
-results/      Cached intermediate result tables (CSV)
-```
+## Sources
 
-## Reproducing the analysis
-
-1. Install dependencies: `pip install -r requirements.txt`
-2. You will need:
-   - A Google Earth Engine account and project (for Sentinel-2 access)
-   - Access to a GPU-enabled runtime is recommended for DINOv2 feature extraction (Colab works)
-3. Run the notebooks in `notebooks/` in numeric order. Each notebook caches its outputs to `results/` so later notebooks can be re-run independently once earlier ones have completed.
-
-## Data sources
-
-- Sentinel-2 Surface Reflectance imagery via Google Earth Engine (`COPERNICUS/S2_SR_HARMONIZED`)
-- BLM 2023 Post-Event Inspection report (public; see `data/DATA_DICTIONARY.md` for provenance and the specific coordinate/measurement corrections applied)
-
-## Citation
-
-If you use this code or data, please cite:
-
-```
-[citation to be added upon preprint/publication]
-```
-
-## License
-
-Code is released under the MIT License (see `LICENSE`). Data derived from the BLM Post-Event Inspection report is public record; see `data/DATA_DICTIONARY.md` for details on how it was extracted and any corrections applied.
+[BLM post-event report](data/BLM_BurningMan2023_Inspection.pdf), modified Copernicus Sentinel-2 data (2023) via [Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) and [Earth Search](https://earth-search.aws.element84.com/v1/), [DINOv2 base](https://huggingface.co/facebook/dinov2-base) and [torchvision ResNet50](https://pytorch.org/vision/stable/models/generated/torchvision.models.resnet50.html). Code is MIT licensed. Source data and checkpoints retain their original terms.
